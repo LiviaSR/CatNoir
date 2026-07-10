@@ -402,7 +402,7 @@ function buildPlotlyTraces(data) {
           font: {
             color: isDarkTheme ? '#141210' : '#f8f4ec',
             family: 'Source Sans 3, system-ui, sans-serif',
-            size: 13,
+            size: 14,
           },
           align: 'left',
         },
@@ -497,7 +497,7 @@ function getPlotlyEmptyAnnotation() {
     x: 0.5,
     y: 0.5,
     showarrow: false,
-    font: { size: 15, color: fontColor, family: 'Source Sans 3, sans-serif' },
+    font: { size: 16, color: fontColor, family: 'Source Sans 3, sans-serif' },
   };
 }
 
@@ -525,7 +525,7 @@ function getPlotlyLayout() {
     namelength: -1,
     font: {
       family: 'Source Sans 3, system-ui, sans-serif',
-      size: 13,
+      size: 14,
     },
   };
 
@@ -577,14 +577,14 @@ function getPlotlyLayout() {
 
   return {
     xaxis: Object.assign({}, axisBase, {
-      title: plotlyAxisTitle(plotlyState.x, 8),
+      title: plotlyAxisTitle(plotlyState.x, 8, 14),
       type: xAxisType,
       automargin: true,
     },
       xIsLog ? logTickAttrsX : {},
       xIsEccentricity ? linearEccentricityAttrs : {}),
     yaxis: Object.assign({}, axisBase, {
-      title: plotlyAxisTitle(plotlyState.y, 32, 14),
+      title: plotlyAxisTitle(plotlyState.y, 32, 15),
       type: yAxisType,
       automargin: true,
       ticklabelstandoff: 6,
@@ -592,7 +592,7 @@ function getPlotlyLayout() {
       yIsEccentricity && !yIsLog ? linearEccentricityAttrs : {}),
     plot_bgcolor: bgColor,
     paper_bgcolor: paperColor,
-    font: { color: fontColor, family: 'inherit' },
+    font: { color: fontColor, family: 'inherit', size: 14 },
     legend: {
       orientation: 'h',
       yanchor: 'bottom',
