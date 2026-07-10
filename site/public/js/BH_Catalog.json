@@ -1191,7 +1191,7 @@
     },
     {
         "name": "2MASS J0521+435 cp.",
-        "simbad": null,
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=2MASS+J05215658%2B4359220&submit=submit+id",
         "Confirmed": true,
         "Type": "Non-interacting",
         "hasReferences": true,
