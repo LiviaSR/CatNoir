@@ -22,7 +22,7 @@ function plotlyLayoutMargins(yIsLog, yField) {
   if (yIsLog) left += 14;
   var meta = fieldMeta[yField];
   if (meta && meta.unit) left += 10;
-  return { t: 36, r: 16, b: 52, l: left };
+  return { t: 36, r: 16, b: 56, l: left };
 }
 
 function buildHoverLabel(fieldKey) {
@@ -358,61 +358,47 @@ function buildPlotlyTraces(data) {
       .concat(Object.keys(uniformYSegments))
   );
 
+  var errorBarStyle = {
+    color: 'rgba(153, 153, 153, 0.85)',
+    thickness: 1.7,
+    width: 3,
+  };
+
   Array.from(allTypes).forEach(function(type) {
     var g = groups[type];
     var color = getTypeColors()[type] || '#c084fc';
     if (g && g.x.length) {
-      traces.push({
-        x: g.x,
-        y: g.y,
-        text: g.names,
-        customdata: g.xMath.map(function(v, i) { return [v, g.yMath[i]]; }),
-        mode: 'markers',
-        type: 'scatter',
-        name: typeLabels[type] || type || 'Other',
-        error_x: {
-          type: 'data',
-          symmetric: false,
-          array: g.xPlus,
-          arrayminus: g.xMinus,
-          visible: g.hasXErr,
-          color: 'rgba(90,90,90,0.85)',
-          thickness: 1.2,
-          width: 2,
-        },
-        error_y: {
-          type: 'data',
-          symmetric: false,
-          array: g.yPlus,
-          arrayminus: g.yMinus,
-          visible: g.hasYErr,
-          color: 'rgba(90,90,90,0.85)',
-          thickness: 1.2,
-          width: 2,
-        },
-        marker: {
-          color: color,
-          size: 9,
-          opacity: 0.92,
-          line: { width: 1, color: 'rgba(0,0,0,0.35)' },
-        },
-        hoverlabel: {
-          bgcolor: isDarkTheme ? '#fffdf8' : '#1a1814',
-          bordercolor: color,
-          font: {
-            color: isDarkTheme ? '#141210' : '#f8f4ec',
-            family: 'Source Sans 3, system-ui, sans-serif',
-            size: 14,
+      if (g.hasXErr || g.hasYErr) {
+        traces.push({
+          x: g.x,
+          y: g.y,
+          mode: 'markers',
+          type: 'scatter',
+          showlegend: false,
+          hoverinfo: 'skip',
+          marker: { opacity: 0, size: 1 },
+          error_x: {
+            type: 'data',
+            symmetric: false,
+            array: g.xPlus,
+            arrayminus: g.xMinus,
+            visible: g.hasXErr,
+            color: errorBarStyle.color,
+            thickness: errorBarStyle.thickness,
+            width: errorBarStyle.width,
           },
-          align: 'left',
-        },
-        hovertemplate:
-          '<b>%{text}</b><br>' +
-          '%{fullData.name}<br>' +
-          buildHoverLabel(plotlyState.x) + ': %{customdata[0]}<br>' +
-          buildHoverLabel(plotlyState.y) + ': %{customdata[1]}' +
-          '<extra></extra>',
-      });
+          error_y: {
+            type: 'data',
+            symmetric: false,
+            array: g.yPlus,
+            arrayminus: g.yMinus,
+            visible: g.hasYErr,
+            color: errorBarStyle.color,
+            thickness: errorBarStyle.thickness,
+            width: errorBarStyle.width,
+          },
+        });
+      }
     }
 
     if (regularXSegments[type] && regularXSegments[type].x.length) {
@@ -424,8 +410,8 @@ function buildPlotlyTraces(data) {
         showlegend: false,
         hoverinfo: 'skip',
         line: {
-          color: 'rgba(90,90,90,0.85)',
-          width: 1.2,
+          color: 'rgba(153, 153, 153, 0.85)',
+          width: 1.7,
           dash: 'solid',
         },
         opacity: 0.9,
@@ -441,8 +427,8 @@ function buildPlotlyTraces(data) {
         showlegend: false,
         hoverinfo: 'skip',
         line: {
-          color: 'rgba(90,90,90,0.85)',
-          width: 1.2,
+          color: 'rgba(153, 153, 153, 0.85)',
+          width: 1.7,
           dash: 'solid',
         },
         opacity: 0.9,
@@ -459,7 +445,7 @@ function buildPlotlyTraces(data) {
         hoverinfo: 'skip',
         line: {
           color: color,
-          width: 1.2,
+          width: 1.7,
           dash: 'solid',
         },
         opacity: 0.9,
@@ -476,10 +462,44 @@ function buildPlotlyTraces(data) {
         hoverinfo: 'skip',
         line: {
           color: color,
-          width: 1.2,
+          width: 1.7,
           dash: 'solid',
         },
         opacity: 0.9,
+      });
+    }
+
+    if (g && g.x.length) {
+      traces.push({
+        x: g.x,
+        y: g.y,
+        text: g.names,
+        customdata: g.xMath.map(function(v, i) { return [v, g.yMath[i]]; }),
+        mode: 'markers',
+        type: 'scatter',
+        name: typeLabels[type] || type || 'Other',
+        marker: {
+          color: color,
+          size: 11,
+          opacity: 0.92,
+          line: { width: 1.25, color: 'rgba(0,0,0,0.35)' },
+        },
+        hoverlabel: {
+          bgcolor: isDarkTheme ? '#fffdf8' : '#1a1814',
+          bordercolor: color,
+          font: {
+            color: isDarkTheme ? '#141210' : '#f8f4ec',
+            family: 'Source Sans 3, system-ui, sans-serif',
+            size: 16,
+          },
+          align: 'left',
+        },
+        hovertemplate:
+          '<b>%{text}</b><br>' +
+          '%{fullData.name}<br>' +
+          buildHoverLabel(plotlyState.x) + ': %{customdata[0]}<br>' +
+          buildHoverLabel(plotlyState.y) + ': %{customdata[1]}' +
+          '<extra></extra>',
       });
     }
   });
@@ -497,7 +517,7 @@ function getPlotlyEmptyAnnotation() {
     x: 0.5,
     y: 0.5,
     showarrow: false,
-    font: { size: 16, color: fontColor, family: 'Source Sans 3, sans-serif' },
+    font: { size: 18, color: fontColor, family: 'Source Sans 3, sans-serif' },
   };
 }
 
@@ -525,7 +545,7 @@ function getPlotlyLayout() {
     namelength: -1,
     font: {
       family: 'Source Sans 3, system-ui, sans-serif',
-      size: 14,
+      size: 16,
     },
   };
 
@@ -573,18 +593,19 @@ function getPlotlyLayout() {
     gridcolor: gridColor,
     zerolinecolor: gridColor,
     color: fontColor,
+    tickfont: { size: 18 },
   };
 
   return {
     xaxis: Object.assign({}, axisBase, {
-      title: plotlyAxisTitle(plotlyState.x, 8, 14),
+      title: plotlyAxisTitle(plotlyState.x, 8, 19),
       type: xAxisType,
       automargin: true,
     },
       xIsLog ? logTickAttrsX : {},
       xIsEccentricity ? linearEccentricityAttrs : {}),
     yaxis: Object.assign({}, axisBase, {
-      title: plotlyAxisTitle(plotlyState.y, 32, 15),
+      title: plotlyAxisTitle(plotlyState.y, 32, 20),
       type: yAxisType,
       automargin: true,
       ticklabelstandoff: 6,
@@ -592,14 +613,14 @@ function getPlotlyLayout() {
       yIsEccentricity && !yIsLog ? linearEccentricityAttrs : {}),
     plot_bgcolor: bgColor,
     paper_bgcolor: paperColor,
-    font: { color: fontColor, family: 'inherit', size: 14 },
+    font: { color: fontColor, family: 'inherit', size: 16 },
     legend: {
       orientation: 'h',
       yanchor: 'bottom',
       y: 1.02,
       xanchor: 'center',
       x: 0.5,
-      font: { color: fontColor },
+      font: { color: fontColor, size: 15 },
     },
     margin: plotlyLayoutMargins(yIsLog, plotlyState.y),
     autosize: true,
@@ -615,6 +636,27 @@ var plotlyConfig = {
   modeBarButtonsToRemove: ['select2d', 'lasso2d'],
 };
 
+function schedulePlotlyResize(el) {
+  if (!el || typeof Plotly === 'undefined') return;
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      if (el.classList && el.classList.contains('js-plotly-plot')) {
+        Plotly.Plots.resize(el);
+      }
+    });
+  });
+}
+
+function applyPlotlyContainerSize(layout, el) {
+  if (!el) return layout;
+  var rect = el.getBoundingClientRect();
+  var height = rect.height || el.offsetHeight;
+  var width = rect.width || el.offsetWidth;
+  if (height > 0) layout.height = height;
+  if (width > 0) layout.width = width;
+  return layout;
+}
+
 function syncPlotlyScaleButtonUI() {
   var group = document.getElementById('plotly-scale-btns');
   if (!group) return;
@@ -629,10 +671,14 @@ function syncPlotlyScaleButtonUI() {
 function buildPlotlyPlot() {
   var el = document.getElementById('plotly-chart');
   if (!el) return;
+  if (typeof Plotly === 'undefined') {
+    console.error('CatNoir: Plotly library is not loaded.');
+    return;
+  }
 
   var data = getFilteredData();
   var traces = buildPlotlyTraces(data);
-  var layout = getPlotlyLayout();
+  var layout = applyPlotlyContainerSize(getPlotlyLayout(), el);
 
   if (traces.length === 0) {
     layout.annotations = [getPlotlyEmptyAnnotation()];
@@ -641,21 +687,36 @@ function buildPlotlyPlot() {
     layout.annotations = [];
   }
 
-  Plotly.newPlot(el, traces, layout, plotlyConfig);
-  bindPlotlyHoverMathJax(el);
-  bindPlotlyCompactSciTicks(el);
-  bindEccentricityLogYTickThinning(el);
-  scheduleCompactSciTickLabels(el);
-  syncPlotlyScaleButtonUI();
+  function afterPlot() {
+    bindPlotlyHoverMathJax(el);
+    bindPlotlyCompactSciTicks(el);
+    bindEccentricityLogYTickThinning(el);
+    scheduleCompactSciTickLabels(el);
+    syncPlotlyScaleButtonUI();
+    schedulePlotlyResize(el);
+  }
+
+  var plotted = Plotly.newPlot(el, traces, layout, plotlyConfig);
+  if (plotted && typeof plotted.then === 'function') {
+    plotted.then(afterPlot).catch(function(err) {
+      console.error('CatNoir: Plotly.newPlot failed.', err);
+    });
+    return;
+  }
+  afterPlot();
 }
 
 function updatePlotlyPlot() {
   var el = document.getElementById('plotly-chart');
   if (!el) return;
+  if (typeof Plotly === 'undefined') {
+    console.error('CatNoir: Plotly library is not loaded.');
+    return;
+  }
 
   var data = getFilteredData();
   var traces = buildPlotlyTraces(data);
-  var layout = getPlotlyLayout();
+  var layout = applyPlotlyContainerSize(getPlotlyLayout(), el);
 
   if (traces.length === 0) {
     layout.annotations = [getPlotlyEmptyAnnotation()];
@@ -664,39 +725,25 @@ function updatePlotlyPlot() {
     layout.annotations = [];
   }
 
-  Plotly.react(el, traces, layout, plotlyConfig);
-  bindPlotlyHoverMathJax(el);
-  bindPlotlyCompactSciTicks(el);
-  bindEccentricityLogYTickThinning(el);
-  scheduleCompactSciTickLabels(el);
-  syncPlotlyScaleButtonUI();
+  function afterPlot() {
+    bindPlotlyHoverMathJax(el);
+    bindPlotlyCompactSciTicks(el);
+    bindEccentricityLogYTickThinning(el);
+    scheduleCompactSciTickLabels(el);
+    syncPlotlyScaleButtonUI();
+    schedulePlotlyResize(el);
+  }
+
+  var updated = Plotly.react(el, traces, layout, plotlyConfig);
+  if (updated && typeof updated.then === 'function') {
+    updated.then(afterPlot).catch(function(err) {
+      console.error('CatNoir: Plotly.react failed.', err);
+    });
+    return;
+  }
+  afterPlot();
 }
 
 function ensureLinearScaleForEccentricity() {
   // e on the x-axis only spans [0, 1); log there is not meaningful — keep linear x.
-  if (plotlyState.x === 'e' && plotlyState.scaleX === 'log') {
-    plotlyState.scaleX = 'linear';
-  }
-}
-
-function setPlotlyAxis(axis, value) {
-  plotlyState[axis] = value;
-  ensureLinearScaleForEccentricity();
-  updatePlotlyPlot();
-}
-
-function setPlotlyScale(scaleKey, value) {
-  plotlyState[scaleKey] = value;
-  ensureLinearScaleForEccentricity();
-  updatePlotlyPlot();
-}
-
-function togglePlotlyType(type, checked) {
-  plotlyState.types[type] = checked;
-  updatePlotlyPlot();
-}
-
-function setPlotlyConfirmed(confirmedOnly) {
-  plotlyState.confirmedOnly = confirmedOnly;
-  updatePlotlyPlot();
-}
+  if (plotlyState.x === 'e' && plotlyState.scaleX === 'log

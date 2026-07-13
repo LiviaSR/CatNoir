@@ -136,6 +136,7 @@ function initBlackHoleDataTable() {
   if (jQuery.fn.dataTable.isDataTable('#BH-catalogue')) return;
   $table.DataTable({
     paging: false,
+    autoWidth: false,
     order: [[0, 'asc']],
     orderMulti: false,
     orderCellsTop: true,
@@ -152,14 +153,18 @@ function initBlackHoleDataTable() {
 }
 
 function buildPlotlyAxisControls() {
-  var fields = Object.keys(fieldMeta);
+  var fields = ['P_orb', 'K_cp', 'e', 'orb_angle', 'q', 'm_literat', 'm_bh'];
   ['x', 'y'].forEach(function(axis) {
     var container = document.getElementById('plotly-' + axis + '-controls');
-    fields.forEach(function(key) {
+    if (!container) return;
+    container.innerHTML = '';
+    fields.forEach(function(key, index) {
       var meta = fieldMeta[key];
+      if (!meta) return;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'plot-pill plot-pill--axis';
+      if (index === fields.length - 1) btn.classList.add('plot-pill--axis-solo');
       if (plotlyState[axis] === key) btn.classList.add('active');
       btn.dataset.field = key;
       btn.dataset.axis = axis;
@@ -172,7 +177,38 @@ function buildPlotlyAxisControls() {
       container.appendChild(btn);
     });
   });
-  if (window.MathJax && MathJax.typeset) MathJax.typeset();
+}
+
+function typesetPlotControls() {
+  var root = document.querySelector('.plot-controls-dock');
+  if (!root || !window.MathJax) return;
+  if (MathJax.typesetPromise) {
+    MathJax.typesetPromise([root]).catch(function() {});
+    return;
+  }
+  if (MathJax.typeset) {
+    try {
+      MathJax.typeset([root]);
+    } catch (e) { /* MathJax may still be loading */ }
+  }
+}
+
+function initPlotlyUi() {
+  if (typeof buildPlotlyAxisControls !== 'function' || typeof bindPlotlyControls !== 'function') {
+    console.error('CatNoir: plot scripts failed to load (missing plotly_plot.js).');
+    return;
+  }
+  buildPlotlyAxisControls();
+  bindPlotlyControls();
+  typesetPlotControls();
+  if (typeof buildPlotlyPlot !== 'function') return;
+  requestAnimationFrame(function() {
+    try {
+      buildPlotlyPlot();
+    } catch (err) {
+      console.error('CatNoir: plot failed to initialize.', err);
+    }
+  });
 }
 
 function bindPlotlyControls() {
@@ -217,18 +253,4 @@ function initCatalogPage() {
         el.addEventListener('shown.bs.tooltip', function() {
           var tooltipId = el.getAttribute('aria-describedby');
           var tooltipEl = tooltipId ? document.getElementById(tooltipId) : null;
-          if (tooltipEl && window.MathJax && MathJax.typeset) {
-            MathJax.typeset([tooltipEl]);
-          }
-        });
-      }
-    });
-
-    buildPlotlyAxisControls();
-    buildPlotlyPlot();
-    bindPlotlyControls();
-    initCatalogDownload();
-  });
-}
-
-initCatalogPage();
+          if (tooltipEl && window.MathJax && Ma

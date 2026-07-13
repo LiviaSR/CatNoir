@@ -662,6 +662,26 @@ table {
     table-layout: auto;
 }
 
+/* Catalog table — full page content width (independent of plot layout) */
+.scroll-bar {
+    width: 93%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.scroll-bar .dataTables_wrapper {
+    width: 100%;
+    max-width: none;
+}
+
+#BH-catalogue {
+    width: 100%;
+    max-width: none;
+}
+
 #BH-catalogue tbody td:not(:first-child) {
     text-align: center;
 }
@@ -973,12 +993,14 @@ table.dataTable thead td {
     display: flex;
     flex-direction: row;
     align-items: stretch;
+    position: relative;
+    overflow: hidden;
 }
 
 .plot-controls-dock {
-    flex: 0 0 clamp(11.5rem, 16vw, 14.5rem);
-    width: clamp(11.5rem, 16vw, 14.5rem);
-    padding: 0.75rem 0.65rem;
+    flex: 0 0 clamp(14rem, 19vw, 17.5rem);
+    width: clamp(14rem, 19vw, 17.5rem);
+    padding: 0.85rem 0.75rem;
     background: linear-gradient(
         180deg,
         color-mix(in srgb, var(--secondary-color) 92%, var(--highlight-muted)) 0%,
@@ -987,53 +1009,30 @@ table.dataTable thead td {
     );
     border-left: 1px solid var(--border-color);
     overflow-y: auto;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    pointer-events: auto;
 }
 
 .plot-controls-dock__inner {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
-}
-
-.plot-toolbar-row {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.65rem;
-}
-
-.plot-toolbar-row--axes {
-    gap: 0.75rem;
-}
-
-.plot-toolbar-row--compact {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    align-items: start;
+    gap: 1.25rem;
 }
 
 .plot-tool-group {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 0.35rem;
-    width: 100%;
-    min-width: 0;
-}
-
-.plot-tool-inline {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
+    gap: 0.4rem;
     width: 100%;
     min-width: 0;
 }
 
 .plot-tool-label {
     display: block;
-    font-size: 0.625rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -1041,17 +1040,15 @@ table.dataTable thead td {
     text-align: center;
 }
 
-.plot-tool-label--block {
-    width: 100%;
-    text-align: center;
-    margin-bottom: -0.2rem;
-}
-
-.plot-pill-row {
+.plot-pill-row--axis {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.3rem;
     max-width: 100%;
+}
+
+.plot-pill--axis-solo {
+    grid-column: 2;
 }
 
 .plot-pill {
@@ -1059,8 +1056,8 @@ table.dataTable thead td {
     background: var(--primary-color);
     color: var(--text-color);
     border-radius: var(--catnoir-radius-md);
-    padding: 0.28rem 0.2rem;
-    font-size: 0.78rem;
+    padding: 0.35rem 0.25rem;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.15;
     cursor: pointer;
@@ -1100,25 +1097,24 @@ table.dataTable thead td {
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
-.plot-segmented--narrow {
-    grid-template-columns: 1fr;
-    padding: 3px;
+.plot-segmented--pair {
+    grid-template-columns: 1fr 1fr;
 }
 
 .plot-segmented__btn {
     border: none;
     background: transparent;
     color: var(--text-muted);
-    font-size: 0.74rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    padding: 0.32rem 0.25rem;
+    padding: 0.38rem 0.3rem;
     border-radius: calc(var(--catnoir-radius-md) - 2px);
     cursor: pointer;
     transition: var(--catnoir-transition);
     line-height: 1.15;
     min-width: 0;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .plot-segmented__btn:hover {
@@ -1139,14 +1135,18 @@ table.dataTable thead td {
 
 .plot-chip-group {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    align-items: stretch;
+    width: 100%;
 }
 
 .plot-chip {
     position: relative;
     display: flex;
+    align-items: stretch;
     width: 100%;
+    min-width: 0;
     cursor: pointer;
     margin: 0;
 }
@@ -1160,13 +1160,17 @@ table.dataTable thead td {
 }
 
 .plot-chip__text {
-    display: block;
-    padding: 0.3rem 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.35rem;
+    padding: 0.35rem 0.35rem;
     border-radius: var(--catnoir-radius-md);
     border: 1px solid var(--border-color);
     background: var(--primary-color);
     color: var(--text-color);
-    font-size: 0.74rem;
+    font-size: 0.85rem;
     font-weight: 600;
     line-height: 1.15;
     text-align: center;
@@ -1196,13 +1200,20 @@ table.dataTable thead td {
     min-height: min(78vh, 900px);
     padding: 0.85rem clamp(0.5rem, 1.75vw, 1.15rem) 1.75rem clamp(0.85rem, 2.25vw, 1.5rem);
     box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-#plotly-chart {
-    width: 100% !important;
+.plot-section #plotly-chart {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
+    height: min(74vh, 860px);
     min-height: min(74vh, 860px);
     border-radius: var(--catnoir-radius-md);
-    /* visible so hover card + shadow are not clipped at rounded corners */
     overflow: visible;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
 }
@@ -1219,7 +1230,7 @@ table.dataTable thead td {
 
 #plotly-chart .hoverlayer .hovertext text {
     font-family: "Source Sans 3", system-ui, sans-serif !important;
-    font-size: 0.8125rem !important;
+    font-size: 0.9375rem !important;
     font-weight: 500 !important;
     letter-spacing: 0.01em;
 }
@@ -1240,12 +1251,8 @@ table.dataTable thead td {
         border-top: 1px solid var(--border-color);
     }
 
-    .plot-toolbar-row--compact {
-        grid-template-columns: 1fr;
-    }
-
-    .plot-pill-row {
-        grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    .plot-pill-row--axis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .plotly-chart-wrap {
@@ -1254,13 +1261,13 @@ table.dataTable thead td {
         padding-right: 0.35rem;
     }
 
-    #plotly-chart {
+    .plot-section #plotly-chart {
         min-height: min(50vh, 480px);
     }
 
     .plot-segmented__btn {
         padding: 0.45rem 0.75rem;
-        font-size: 0.78rem;
+        font-size: 0.875rem;
     }
 }
 
