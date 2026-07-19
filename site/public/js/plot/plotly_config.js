@@ -18,7 +18,7 @@ var fieldMeta = {
 };
 
 function getTypeColors() {
-  var isDark = localStorage.getItem('theme') !== 'theme-light';
+  var isDark = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-theme') !== 'theme-light');
   return isDark ? {
     'LMXB':            '#f0b429',
     'HMXB':            '#5ba4f5',

@@ -253,4 +253,16 @@ function initCatalogPage() {
         el.addEventListener('shown.bs.tooltip', function() {
           var tooltipId = el.getAttribute('aria-describedby');
           var tooltipEl = tooltipId ? document.getElementById(tooltipId) : null;
-          if (tooltipEl && window.MathJax && Ma
+          if (tooltipEl && window.MathJax && MathJax.typeset) {
+            MathJax.typeset([tooltipEl]);
+          }
+        });
+      }
+    });
+
+    initPlotlyUi();
+    initCatalogDownload();
+  });
+}
+
+initCatalogPage();

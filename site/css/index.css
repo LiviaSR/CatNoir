@@ -1,4 +1,5 @@
 /* ─── CatNoir design tokens (gold accent, parchment / night) ─── */
+/* Default palette is dark; light overrides via html[data-theme="theme-light"] */
 :root {
     --catnoir-font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --catnoir-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -12,20 +13,129 @@
     /* Root typography: 112.5% ≈ 18px — scales all rem-based sizes site-wide */
     --catnoir-root-size: 112.5%;
     --catnoir-text-body: 1.0625rem;
-    /* Hero: soft lift-to-clear gradient (tweak in theme.js per palette) */
+
+    /* Dark theme (default) */
+    --primary-color: #0d1117;
+    --secondary-color: #161b22;
+    --tertiary-color: #1e2329;
+    --border-color: #2a2f36;
+    --highlight-color: #e6a817;
+    --highlight-muted: rgba(230, 168, 23, 0.15);
+    --text-color: #e8e2d9;
+    --text-muted: #8b8478;
+    --link-color: #8b8478;
+    --tag-lmxb-bg: rgba(29, 158, 117, 0.15);
+    --tag-lmxb-text: #5dcaa5;
+    --tag-lmxb-border: rgba(29, 158, 117, 0.3);
+    --tag-hmxb-bg: rgba(55, 138, 221, 0.15);
+    --tag-hmxb-text: #85b7eb;
+    --tag-hmxb-border: rgba(55, 138, 221, 0.3);
+    --table-hover-1: #1e2329;
+    --table-border: #2a2f36;
+    --table-cell-border: #2a2f36;
+    --scroll-bar-background: #2a2f36;
+    --scroll-bar-track-background: #0d1117;
+    --plot-container: rgba(255, 255, 255, 0.05);
+    --logo-filter: brightness(0) saturate(100%) invert(72%) sepia(60%) saturate(500%) hue-rotate(5deg) brightness(100%);
+    --table-hover-2: #1c2128;
+    --table-column-border: #2a2f36;
+    --table-row-hover-bg: #5a4a1e;
+    --table-row-hover-fg: #fffef9;
+    --table-row-hover-name: #ffe566;
+    --table-row-hover-link: #fff6cc;
+    --grid-line: rgba(232, 226, 217, 0.14);
+    --top-button-text-color: #0d1117;
+    --burger-icon-color: #e8e2d9;
+    /* Hero stays dark-themed in both palettes */
+    --hero-accent: #e6a817;
+    --hero-cta-text: #0d1117;
     --hero-veil-gradient: linear-gradient(
         to top,
-        rgba(6, 8, 12, 0.52) 0%,
-        rgba(6, 8, 12, 0.22) 38%,
-        rgba(6, 8, 12, 0.07) 62%,
-        rgba(6, 8, 12, 0) 100%
+        rgba(10, 14, 22, 0.5) 0%,
+        rgba(10, 14, 22, 0.2) 38%,
+        rgba(10, 14, 22, 0.06) 62%,
+        rgba(10, 14, 22, 0) 100%
     );
-    /* Striped table: full-row hover (overridden in theme.js) */
-    --table-row-hover-bg: #4a3d1f;
-    --table-row-hover-fg: #faf8f2;
-    --table-row-hover-name: #ffd666;
-    --table-row-hover-link: #fff0c2;
 }
+
+html[data-theme="theme-light"] {
+    --primary-color: #f2eee4;
+    --secondary-color: #ffffff;
+    --tertiary-color: #e5dfd2;
+    --border-color: #a89f8e;
+    --highlight-color: #8a6508;
+    --highlight-muted: rgba(138, 101, 8, 0.18);
+    --text-color: #12100c;
+    --text-muted: #4f493f;
+    --link-color: #12100c;
+    --tag-lmxb-bg: rgba(15, 110, 86, 0.14);
+    --tag-lmxb-text: #0a5a45;
+    --tag-lmxb-border: rgba(15, 110, 86, 0.4);
+    --tag-hmxb-bg: rgba(24, 95, 165, 0.14);
+    --tag-hmxb-text: #124a8a;
+    --tag-hmxb-border: rgba(24, 95, 165, 0.4);
+    --table-hover-1: #e5dfd2;
+    --table-border: #a89f8e;
+    --table-cell-border: #bbb3a3;
+    --scroll-bar-background: #9a9181;
+    --scroll-bar-track-background: #e8e2d6;
+    --plot-container: rgba(0, 0, 0, 0.12);
+    --logo-filter: brightness(0) saturate(100%) sepia(55%) saturate(500%) hue-rotate(5deg) brightness(45%);
+    --table-hover-2: #d8d1c2;
+    --table-column-border: #bbb3a3;
+    --table-row-hover-bg: #8a6508;
+    --table-row-hover-fg: #fffef8;
+    --table-row-hover-name: #fff1b0;
+    --table-row-hover-link: #fff8d6;
+    --grid-line: rgba(18, 16, 12, 0.2);
+    --top-button-text-color: #fffef8;
+    --burger-icon-color: #12100c;
+    /* Hero veil/accent intentionally inherit dark-theme values from :root */
+}
+
+/* Light theme: stronger structural contrast */
+html[data-theme="theme-light"] .page-section,
+html[data-theme="theme-light"] .page-section-lg {
+    border-bottom-color: color-mix(in srgb, var(--border-color) 92%, var(--text-color));
+}
+
+html[data-theme="theme-light"] a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+html[data-theme="theme-light"] a:hover {
+    color: var(--highlight-color) !important;
+}
+
+html[data-theme="theme-light"] .site-nav__theme-label,
+html[data-theme="theme-light"] .text-muted,
+html[data-theme="theme-light"] .dataTables_info {
+    color: var(--text-muted) !important;
+}
+
+html[data-theme="theme-light"] .footer-top {
+    border-bottom-color: var(--highlight-color);
+}
+
+html[data-theme="theme-light"] .plot-container {
+    border-color: color-mix(in srgb, var(--border-color) 80%, var(--text-color));
+}
+
+html[data-theme="theme-light"] .plot-controls-dock {
+    border-left-color: color-mix(in srgb, var(--border-color) 75%, var(--text-color));
+}
+
+html[data-theme="theme-light"] .plot-pill,
+html[data-theme="theme-light"] .plot-chip__text,
+html[data-theme="theme-light"] .plot-segmented {
+    border-color: color-mix(in srgb, var(--border-color) 70%, var(--text-color));
+}
+
+html[data-theme="theme-light"] .name {
+    color: var(--highlight-color) !important;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
     :root {
@@ -405,7 +515,7 @@ a:hover {
     min-height: min(32rem, 78vh);
     max-height: 90vh;
     overflow: hidden;
-    background-color: var(--secondary-color);
+    background-color: #0d1117;
 }
 
 .hero__media {
@@ -468,7 +578,7 @@ a:hover {
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--highlight-color);
+    color: var(--hero-accent);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
@@ -478,7 +588,7 @@ a:hover {
     font-size: clamp(2.1rem, 5vw, 3.25rem);
     font-weight: 600;
     line-height: 1.15;
-    color: #f5f2eb;
+    color: #f5f2eb !important; /* override global h2 text-color */
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 
@@ -486,7 +596,7 @@ a:hover {
     margin: 0;
     font-size: clamp(1.125rem, 2.35vw, 1.45rem);
     line-height: 1.55;
-    color: var(--highlight-color);
+    color: var(--hero-accent);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     max-width: 46ch;
 }
@@ -502,12 +612,12 @@ a:hover {
     border-radius: 999px;
     background: linear-gradient(
         180deg,
-        var(--highlight-color) 0%,
-        color-mix(in srgb, var(--highlight-color) 86%, #000) 100%
+        var(--hero-accent) 0%,
+        color-mix(in srgb, var(--hero-accent) 86%, #000) 100%
     ) !important;
-    color: var(--top-button-text-color) !important;
+    color: var(--hero-cta-text) !important;
     box-shadow:
-        0 4px 16px color-mix(in srgb, var(--highlight-color) 38%, transparent),
+        0 4px 16px color-mix(in srgb, var(--hero-accent) 38%, transparent),
         0 1px 2px rgba(0, 0, 0, 0.22);
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
@@ -516,21 +626,21 @@ a:hover {
     transform: translateY(-2px);
     filter: brightness(1.06);
     box-shadow:
-        0 8px 24px color-mix(in srgb, var(--highlight-color) 44%, transparent),
+        0 8px 24px color-mix(in srgb, var(--hero-accent) 44%, transparent),
         0 2px 4px rgba(0, 0, 0, 0.24);
-    color: var(--top-button-text-color) !important;
+    color: var(--hero-cta-text) !important;
 }
 
 .hero__cta:active {
     transform: translateY(0);
     filter: brightness(0.98);
     box-shadow:
-        0 2px 10px color-mix(in srgb, var(--highlight-color) 32%, transparent),
+        0 2px 10px color-mix(in srgb, var(--hero-accent) 32%, transparent),
         0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .hero__cta:focus-visible {
-    outline: 2px solid var(--highlight-color);
+    outline: 2px solid var(--hero-accent);
     outline-offset: 3px;
 }
 

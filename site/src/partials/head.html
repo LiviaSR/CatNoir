@@ -1,6 +1,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Apply saved theme before first paint (default: dark) -->
+  <script>
+    (function () {
+      var theme = 'theme-dark';
+      try {
+        // Prefer the current key; ignore legacy "theme" so old light prefs don't stick
+        if (localStorage.getItem('catnoir-theme') === 'theme-light') theme = 'theme-light';
+        localStorage.removeItem('theme');
+      } catch (e) { /* private mode / blocked storage */ }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
   <!-- ─── Favicon ──────────────────────────────────────────────────── -->
   <link rel="icon" type="image/png" href="/images/catnoir_favicon.png">
   <link rel="apple-touch-icon" href="/images/catnoir_favicon.png">
@@ -27,6 +40,7 @@
           src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
   <!-- ─── Core app logic ───────────────────────────────────────────── -->
+  <script src="/js/theme.js"></script>
   <script src="/js/index.js"></script>
   <script src="/js/page.js"></script>
   <script src="/js/site_version.js"></script>

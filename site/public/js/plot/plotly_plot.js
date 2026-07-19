@@ -349,7 +349,7 @@ function buildPlotlyTraces(data) {
   });
 
   var traces = [];
-  var isDarkTheme = localStorage.getItem('theme') !== 'theme-light';
+  var useDarkTheme = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-theme') !== 'theme-light');
   var allTypes = new Set(
     Object.keys(groups)
       .concat(Object.keys(regularXSegments))
@@ -485,10 +485,10 @@ function buildPlotlyTraces(data) {
           line: { width: 1.25, color: 'rgba(0,0,0,0.35)' },
         },
         hoverlabel: {
-          bgcolor: isDarkTheme ? '#fffdf8' : '#1a1814',
+          bgcolor: useDarkTheme ? '#fffdf8' : '#1a1814',
           bordercolor: color,
           font: {
-            color: isDarkTheme ? '#141210' : '#f8f4ec',
+            color: useDarkTheme ? '#141210' : '#f8f4ec',
             family: 'Source Sans 3, system-ui, sans-serif',
             size: 16,
           },
@@ -508,7 +508,7 @@ function buildPlotlyTraces(data) {
 }
 
 function getPlotlyEmptyAnnotation() {
-  var isDark = localStorage.getItem('theme') !== 'theme-light';
+  var isDark = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-theme') !== 'theme-light');
   var fontColor = isDark ? '#e8e2d9' : '#1a1814';
   return {
     text: 'No systems match the current filters.',
@@ -532,12 +532,12 @@ var plotlyEmptyTrace = {
 };
 
 function getPlotlyLayout() {
-  var isDark = localStorage.getItem('theme') !== 'theme-light';
+  var isDark = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-theme') !== 'theme-light');
 
-  var bgColor = isDark ? '#0d1117' : '#f8f6f1';
-  var paperColor = isDark ? '#0d1117' : '#f8f6f1';
-  var fontColor = isDark ? '#e8e2d9' : '#1a1814';
-  var gridColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)';
+  var bgColor = isDark ? '#0d1117' : '#f2eee4';
+  var paperColor = isDark ? '#0d1117' : '#f2eee4';
+  var fontColor = isDark ? '#e8e2d9' : '#12100c';
+  var gridColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(18,16,12,0.2)';
 
   // Default hover styling (marker traces set their own border = system type color).
   var hoverlabelDefaults = {
@@ -746,4 +746,29 @@ function updatePlotlyPlot() {
 
 function ensureLinearScaleForEccentricity() {
   // e on the x-axis only spans [0, 1); log there is not meaningful — keep linear x.
-  if (plotlyState.x === 'e' && plotlyState.scaleX === 'log
+  if (plotlyState.x === 'e' && plotlyState.scaleX === 'log') {
+    plotlyState.scaleX = 'linear';
+  }
+}
+
+function setPlotlyAxis(axis, value) {
+  plotlyState[axis] = value;
+  ensureLinearScaleForEccentricity();
+  updatePlotlyPlot();
+}
+
+function setPlotlyScale(scaleKey, value) {
+  plotlyState[scaleKey] = value;
+  ensureLinearScaleForEccentricity();
+  updatePlotlyPlot();
+}
+
+function togglePlotlyType(type, checked) {
+  plotlyState.types[type] = checked;
+  updatePlotlyPlot();
+}
+
+function setPlotlyConfirmed(confirmedOnly) {
+  plotlyState.confirmedOnly = confirmedOnly;
+  updatePlotlyPlot();
+}
