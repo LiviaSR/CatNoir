@@ -178,7 +178,7 @@
         "references": [
             {
                 "link": "https://academic.oup.com/mnrasl/article/438/1/L21/1007008",
-                "descrip": "González Hernández, J. I., Rebolo, R., & Casares, J. 2013, MNRAS, 438, L21–L25, doi: 10.1093/mnrasl/slt150"
+                "descrip": "Gonz\u00e1lez Hern\u00e1ndez, J. I., Rebolo, R., & Casares, J. 2013, MNRAS, 438, L21\u2013L25, doi: 10.1093/mnrasl/slt150"
             }
         ],
         "P_orb": {
@@ -261,7 +261,7 @@
         "references": [
             {
                 "link": "https://academic.oup.com/mnrasl/article/438/1/L21/1007008",
-                "descrip": "González Hernández, J. I., Rebolo, R., & Casares, J. 2013, MNRAS, 438, L21–L25, doi: 10.1093/mnrasl/slt150"
+                "descrip": "Gonz\u00e1lez Hern\u00e1ndez, J. I., Rebolo, R., & Casares, J. 2013, MNRAS, 438, L21\u2013L25, doi: 10.1093/mnrasl/slt150"
             }
         ],
         "P_orb": {
@@ -344,11 +344,11 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://academic.oup.com/mnras/article/506/1/581/6307038",
-                "descrip": "Sánchez, Mata, et al. 2021, MNRAS, 506, 581, doi: 10.1093/mnras/stab1714"
+                "descrip": "S\u00e1nchez, Mata, et al. 2021, MNRAS, 506, 581, doi: 10.1093/mnras/stab1714"
             }
         ],
         "P_orb": {
@@ -395,18 +395,18 @@
             "value": 0.05,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": false,
-                "up": 0.007,
-                "down": 0.013
+                "symmetrical": true,
+                "up": 0.02,
+                "down": 0.02
             },
-            "type": "an"
+            "type": "n"
         },
         "m_literat": {
-            "value": 8.9,
+            "value": 9.0,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": false,
-                "up": 1.6,
+                "up": 1.5,
                 "down": 1.0
             },
             "type": "an"
@@ -522,18 +522,18 @@
             },
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             }
         ],
         "P_orb": {
             "value": 2.621928,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": false,
+                "symmetrical": true,
                 "up": 4e-06,
-                "down": 2e-05
+                "down": 4e-06
             },
-            "type": "an"
+            "type": "n"
         },
         "K_cp": {
             "value": 226.2,
@@ -566,14 +566,14 @@
             "type": "n"
         },
         "q": {
-            "value": 3.8,
+            "value": 0.263,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": true,
-                "up": 0.3,
-                "down": 0.3
+                "symmetrical": false,
+                "up": 0.023,
+                "down": 0.019
             },
-            "type": "n"
+            "type": "an"
         },
         "m_literat": {
             "value": 6.86,
@@ -688,7 +688,7 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://iopscience.iop.org/article/10.1088/0004-637X/730/2/75",
@@ -783,12 +783,12 @@
             }
         ],
         "P_orb": {
-            "value": 2.8173,
+            "value": 2.81678,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 1e-05,
-                "down": 1e-05
+                "up": 0.00056,
+                "down": 0.00056
             },
             "type": "n"
         },
@@ -866,12 +866,12 @@
             }
         ],
         "P_orb": {
-            "value": 5.599836,
+            "value": 5.599829,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 2.4e-05,
-                "down": 2.4e-05
+                "up": 1.6e-05,
+                "down": 1.6e-05
             },
             "type": "n"
         },
@@ -916,12 +916,12 @@
             "type": "an"
         },
         "m_literat": {
-            "value": 14.8,
+            "value": 14.81,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 1.0,
-                "down": 1.0
+                "up": 0.98,
+                "down": 0.98
             },
             "type": "n"
         },
@@ -1028,7 +1028,7 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://iopscience.iop.org/article/10.1088/0004-637X/794/2/154",
@@ -1076,14 +1076,14 @@
             "type": "n"
         },
         "q": {
-            "value": 1.93,
+            "value": 0.512,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": true,
-                "up": 0.2,
-                "down": 0.2
+                "symmetrical": false,
+                "up": 0.099,
+                "down": 0.084
             },
-            "type": "n"
+            "type": "an"
         },
         "m_literat": {
             "value": 6.98,
@@ -1163,20 +1163,20 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 0.33,
-                "down": 0.33
+                "up": 1.5,
+                "down": 1.5
             },
             "type": "n"
         },
         "m_literat": {
-            "value": 15.65,
+            "value": 11.4,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": true,
-                "up": 1.45,
-                "down": 1.45
+                "symmetrical": false,
+                "up": 3.3,
+                "down": 1.7
             },
-            "type": "n"
+            "type": "an"
         },
         "m_bh": {
             "value": 15.16,
@@ -1198,7 +1198,7 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://www.science.org/doi/10.1126/science.aau4005",
@@ -1210,8 +1210,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 0.06,
-                "down": 0.06
+                "up": 0.6,
+                "down": 0.6
             },
             "type": "n"
         },
@@ -1285,7 +1285,7 @@
         "references": [
             {
                 "link": "https://academic.oup.com/mnras/article/518/1/1057/6794289",
-                "descrip": "El-Badry, K., et al., 2023a, MNRAS, 518, 1057–1085, doi: 10.1093/mnras/stac3140"
+                "descrip": "El-Badry, K., et al., 2023a, MNRAS, 518, 1057\u20131085, doi: 10.1093/mnras/stac3140"
             },
             {
                 "link": "https://iopscience.iop.org/article/10.3847/1538-3881/accf21",
@@ -1372,11 +1372,11 @@
         "references": [
             {
                 "link": "https://academic.oup.com/mnras/article/521/3/4323/7093135",
-                "descrip": "El-Badry, K., et al. 2023b, MNRAS, 521, 4323–4348, doi: 10.1093/mnras/stad799"
+                "descrip": "El-Badry, K., et al. 2023b, MNRAS, 521, 4323\u20134348, doi: 10.1093/mnras/stad799"
             }
         ],
         "P_orb": {
-            "value": 1276.0,
+            "value": 1276.7,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
@@ -1416,17 +1416,17 @@
             "type": "n"
         },
         "q": {
-            "value": 0.1196868009,
+            "value": 0.12,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 0.049,
-                "down": 0.049
+                "up": 0.022,
+                "down": 0.022
             },
             "type": "n"
         },
         "m_literat": {
-            "value": 8.64,
+            "value": 8.94,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
@@ -1459,12 +1459,12 @@
             }
         ],
         "P_orb": {
-            "value": 4253.1,
+            "value": 4253.0,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 98.5,
-                "down": 98.5
+                "up": 98.0,
+                "down": 98.0
             },
             "type": "n"
         },
@@ -1476,7 +1476,7 @@
                 "up": null,
                 "down": null
             },
-            "type": "an"
+            "type": null
         },
         "e": {
             "value": 0.7291,
@@ -1506,15 +1506,15 @@
                 "up": null,
                 "down": null
             },
-            "type": "an"
+            "type": null
         },
         "m_literat": {
             "value": 32.7,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 0.8,
-                "down": 0.8
+                "up": 0.82,
+                "down": 0.82
             },
             "type": "n"
         },
@@ -1550,8 +1550,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 0.000854,
-                "down": 0.000854
+                "up": 0.00085,
+                "down": 0.00085
             },
             "type": "n"
         },
@@ -1636,7 +1636,7 @@
                 "up": null,
                 "down": null
             },
-            "type": "an"
+            "type": null
         },
         "K_cp": {
             "value": null,
@@ -1646,7 +1646,7 @@
                 "up": null,
                 "down": null
             },
-            "type": "an"
+            "type": null
         },
         "e": {
             "value": null,
@@ -1666,7 +1666,7 @@
                 "up": null,
                 "down": null
             },
-            "type": "an"
+            "type": null
         },
         "q": {
             "value": null,
@@ -1676,7 +1676,7 @@
                 "up": null,
                 "down": null
             },
-            "type": "an"
+            "type": null
         },
         "m_literat": {
             "value": 7.15,
@@ -1712,24 +1712,24 @@
             }
         ],
         "P_orb": {
-            "value": null,
+            "value": 879.11,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": null,
-                "up": null,
-                "down": null
+                "symmetrical": false,
+                "up": 3.22,
+                "down": 2.57
             },
-            "type": null
+            "type": "an"
         },
         "K_cp": {
-            "value": null,
+            "value": 22.91,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": null,
-                "up": null,
-                "down": null
+                "symmetrical": false,
+                "up": 0.13,
+                "down": 0.14
             },
-            "type": null
+            "type": "an"
         },
         "e": {
             "value": null,
@@ -1742,32 +1742,32 @@
             "type": null
         },
         "orb_angle": {
-            "value": null,
+            "value": 89.3,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": null,
-                "up": null,
-                "down": null
+                "symmetrical": false,
+                "up": 15.48,
+                "down": 10.08
             },
-            "type": null
+            "type": "an"
         },
         "q": {
-            "value": null,
+            "value": 0.743,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": null,
-                "up": null,
-                "down": null
+                "symmetrical": false,
+                "up": 0.508,
+                "down": 0.388
             },
-            "type": null
+            "type": "an"
         },
         "m_literat": {
-            "value": 3.6,
+            "value": 3.58,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": false,
                 "up": 0.8,
-                "down": 0.5
+                "down": 0.47
             },
             "type": "an"
         },
@@ -1795,14 +1795,14 @@
             }
         ],
         "P_orb": {
-            "value": null,
+            "value": 0.092,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": null,
-                "up": null,
-                "down": null
+                "symmetrical": false,
+                "up": 0.033,
+                "down": 0.025
             },
-            "type": null
+            "type": "an"
         },
         "K_cp": {
             "value": null,
@@ -1838,11 +1838,11 @@
             "value": null,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": null,
-                "up": null,
-                "down": null
+                "symmetrical": false,
+                "up": 0.06,
+                "down": 0.04
             },
-            "type": null
+            "type": "u"
         },
         "m_literat": {
             "value": 5.1,
@@ -2032,8 +2032,8 @@
         }
     },
     {
-        "name": "XTE J1746-322",
-        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=XTE+J1746-322&submit=submit+id",
+        "name": "H 1743-322",
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=H+1743-322&submit=submit+id",
         "Confirmed": true,
         "Type": "LMXB",
         "hasReferences": true,
@@ -2044,7 +2044,7 @@
             },
             {
                 "link": "https://link.springer.com/article/10.1134/S1063778818020187",
-                "descrip": "Tursunov, A. A., & Kološ, M., 2018, Physics of Atomic Nuclei, 81.2, 279-282, 10.1134/S1063778818020187"
+                "descrip": "Tursunov, A. A., & Kolo\u0161, M., 2018, Physics of Atomic Nuclei, 81.2, 279-282, 10.1134/S1063778818020187"
             }
         ],
         "P_orb": {
@@ -2127,16 +2127,16 @@
         "references": [
             {
                 "link": "https://www.aanda.org/articles/aa/full_html/2025/01/aa51960-24/aa51960-24.html",
-                "descrip": "Sánchez, D. M., et al., 2025, A&A, 693, A129, doi: 10.1051/0004-6361/202451960"
+                "descrip": "S\u00e1nchez, D. M., et al., 2025, A&A, 693, A129, doi: 10.1051/0004-6361/202451960"
             }
         ],
         "P_orb": {
-            "value": 0.450128,
+            "value": 0.45016,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 4.2e-05,
-                "down": 4.2e-05
+                "up": 4e-05,
+                "down": 4e-05
             },
             "type": "n"
         },
@@ -2166,7 +2166,7 @@
             "uncertainty": {
                 "symmetrical": false,
                 "up": 74.0,
-                "down": 60.0
+                "down": 5.0
             },
             "type": "u"
         },
@@ -2210,7 +2210,7 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://iopscience.iop.org/article/10.1086/316413",
@@ -2222,8 +2222,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 1.38e-06,
-                "down": 1.38e-06
+                "up": 1.4e-06,
+                "down": 1.4e-06
             },
             "type": "n"
         },
@@ -2558,7 +2558,7 @@
             },
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             }
         ],
         "P_orb": {
@@ -2597,7 +2597,7 @@
             "uncertainty": {
                 "symmetrical": false,
                 "up": 80.0,
-                "down": 50.0
+                "down": 5.0
             },
             "type": "u"
         },
@@ -2641,7 +2641,7 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://iopscience.iop.org/article/10.1086/380215",
@@ -2689,14 +2689,14 @@
             "type": "u"
         },
         "q": {
-            "value": 0.034,
+            "value": 0.042,
             "hasReferences": false,
             "uncertainty": {
-                "symmetrical": false,
-                "up": 0.015,
-                "down": 0.006
+                "symmetrical": true,
+                "up": 0.012,
+                "down": 0.012
             },
-            "type": "an"
+            "type": "n"
         },
         "m_literat": {
             "value": null,
@@ -2877,8 +2877,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": false,
-                "up": 8.34,
-                "down": 5.73
+                "up": 8.06,
+                "down": 5.96
             },
             "type": "u"
         },
@@ -2985,7 +2985,7 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://iopscience.iop.org/article/10.3847/1538-4357/abe6a9",
@@ -3207,8 +3207,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": false,
-                "up": 0.7,
-                "down": 0.02
+                "up": 0.067,
+                "down": 0.018
             },
             "type": "u"
         },
@@ -3341,8 +3341,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": true,
-                "up": 4e-07,
-                "down": 4e-07
+                "up": 5e-07,
+                "down": 5e-07
             },
             "type": "n"
         },
@@ -3381,8 +3381,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": false,
-                "up": 0.3,
-                "down": 0.1
+                "up": 0.1111,
+                "down": 0.0714
             },
             "type": "u"
         },
@@ -3416,11 +3416,11 @@
         "references": [
             {
                 "link": "https://www.mdpi.com/2075-4434/11/1/19",
-                "descrip": "de Sá, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
+                "descrip": "de S\u00e1, L. M. d., Bernardo, A., Bachega, R. R. A., et al. 2023, Galaxies, 11, 19, doi: 10.3390/galaxies11010019"
             },
             {
                 "link": "https://iopscience.iop.org/article/10.3847/2041-8213/ac502f",
-                "descrip": "Mata Sánchez, D., et al., 2022, ApJL, 926.2, L10, doi: 10.3847/2041-8213/ac502f"
+                "descrip": "Mata S\u00e1nchez, D., et al., 2022, ApJL, 926.2, L10, doi: 10.3847/2041-8213/ac502f"
             }
         ],
         "P_orb": {
@@ -3474,14 +3474,14 @@
             "type": "u"
         },
         "m_literat": {
-            "value": 8.9,
+            "value": null,
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": false,
-                "up": 1.6,
-                "down": 1.0
+                "up": 8.0,
+                "down": 4.0
             },
-            "type": "an"
+            "type": "u"
         },
         "m_bh": {
             "value": 5.18,
@@ -3551,8 +3551,8 @@
             "hasReferences": false,
             "uncertainty": {
                 "symmetrical": false,
-                "up": 1.3756,
-                "down": 0.4749
+                "up": 1.129,
+                "down": 0.6746
             },
             "type": "u"
         },
