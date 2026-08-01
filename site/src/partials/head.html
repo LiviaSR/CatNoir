@@ -6,9 +6,10 @@
     (function () {
       var theme = 'theme-dark';
       try {
-        // Prefer the current key; ignore legacy "theme" so old light prefs don't stick
-        if (localStorage.getItem('catnoir-theme') === 'theme-light') theme = 'theme-light';
+        // Current key only; drop legacy keys that could force light on load
+        localStorage.removeItem('catnoir-theme');
         localStorage.removeItem('theme');
+        if (localStorage.getItem('catnoir-ui-theme') === 'theme-light') theme = 'theme-light';
       } catch (e) { /* private mode / blocked storage */ }
       document.documentElement.setAttribute('data-theme', theme);
     })();

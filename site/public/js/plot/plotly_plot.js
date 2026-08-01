@@ -349,7 +349,7 @@ function buildPlotlyTraces(data) {
   });
 
   var traces = [];
-  var useDarkTheme = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-theme') !== 'theme-light');
+  var useDarkTheme = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-ui-theme') !== 'theme-light');
   var allTypes = new Set(
     Object.keys(groups)
       .concat(Object.keys(regularXSegments))
@@ -508,7 +508,7 @@ function buildPlotlyTraces(data) {
 }
 
 function getPlotlyEmptyAnnotation() {
-  var isDark = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-theme') !== 'theme-light');
+  var isDark = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-ui-theme') !== 'theme-light');
   var fontColor = isDark ? '#e8e2d9' : '#1a1814';
   return {
     text: 'No systems match the current filters.',
@@ -532,7 +532,7 @@ var plotlyEmptyTrace = {
 };
 
 function getPlotlyLayout() {
-  var isDark = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-theme') !== 'theme-light');
+  var isDark = (typeof isDarkTheme === 'function' ? isDarkTheme() : localStorage.getItem('catnoir-ui-theme') !== 'theme-light');
 
   var bgColor = isDark ? '#0d1117' : '#f2eee4';
   var paperColor = isDark ? '#0d1117' : '#f2eee4';
