@@ -47,9 +47,20 @@ function initCatalog(callback) {
     });
 }
 
-function trimZeros(n) {
-  var out = String(n).replace(/^0+\.0*/, '');
-  return out === '' ? '0' : out;
+/** Decimal places of a number's least significant digit (0.9 → 1, 2e-5 → 5, 2.4e-6 → 7). */
+function decimalPlacesOfNumber(n) {
+  var num = Math.abs(typeof n === 'number' ? n : parseFloat(n));
+  if (!Number.isFinite(num) || num === 0) return 0;
+  var s = String(num);
+  var m = /^([+-]?\d*\.?\d+)[eE]([+-]?\d+)$/.exec(s);
+  if (m) {
+    var mant = m[1];
+    var exp = parseInt(m[2], 10);
+    var mantDec = mant.indexOf('.') >= 0 ? mant.split('.')[1].length : 0;
+    return Math.max(0, mantDec - exp);
+  }
+  if (s.indexOf('.') < 0) return 0;
+  return s.split('.')[1].length;
 }
 
 /** Convert a finite number to TeX math body; scientific JS strings become 10^{exp} or m\\times10^{exp}. */
@@ -69,11 +80,37 @@ function numberToTexBody(n) {
   return mantStr + '\\times 10^{' + exp + '}';
 }
 
-/** Type n: σ uses trimZeros; if that string is JS scientific (…e…), use TeX 10^{…}. */
-function texSigmaForNormal(uncUp) {
-  var t = trimZeros(uncUp);
-  if (/[eE]/.test(String(t))) return numberToTexBody(parseFloat(t));
-  return t;
+/**
+ * Type-n compact display: value(σ).
+ * For σ < 1, use last-digit form with value decimals padded/scaled as needed
+ * (51 ± 0.9 → 51.0(9); 3.453014 ± 2e-5 → 3.453014(20)).
+ * For σ ≥ 1, keep σ literal in parentheses (108.9 ± 5.7 → 108.9(5.7), not 108.9(57)).
+ */
+function formatNormalCompact(value, uncUp) {
+  var num = typeof value === 'number' ? value : parseFloat(value);
+  var u = Math.abs(typeof uncUp === 'number' ? uncUp : parseFloat(uncUp));
+  if (!Number.isFinite(num)) return String(value);
+  if (!Number.isFinite(u)) {
+    return numberToTexBody(num) + '(' + String(uncUp) + ')';
+  }
+
+  // Uncertainties ≥ 1: show the value as written (avoid 108.9(57) for ±5.7).
+  if (u >= 1) {
+    return numberToTexBody(num) + '(' + numberToTexBody(u) + ')';
+  }
+
+  var places = Math.max(decimalPlacesOfNumber(num), decimalPlacesOfNumber(u));
+  var s = String(num);
+  var valStr;
+  if (/[eE]/.test(s)) {
+    valStr = numberToTexBody(num);
+  } else {
+    var have = s.indexOf('.') < 0 ? 0 : s.split('.')[1].length;
+    valStr = places > have ? num.toFixed(places) : s;
+  }
+
+  var sigmaDigits = Math.round(u * Math.pow(10, places));
+  return valStr + '(' + sigmaDigits + ')';
 }
 
 /** Wrap TeX body in inline math delimiters for MathJax (SVG output). */
@@ -228,7 +265,7 @@ function fillFieldCell(field, td) {
   } else if (value != null) {
     if (hasUnc) {
       if (type === 'n') {
-        td.innerHTML = mathInline(numberToTexBody(value) + '(' + texSigmaForNormal(unc.up) + ')');
+        td.innerHTML = mathInline(formatNormalCompact(value, unc.up));
       } else {
         td.innerHTML = mathInline(
           numberToTexBody(value) +
