@@ -5,6 +5,30 @@ import { readFileSync } from 'fs'
 const headPath = resolve(__dirname, 'site/src/partials/head.html')
 const headerPath = resolve(__dirname, 'site/src/partials/header.html')
 const footerPath = resolve(__dirname, 'site/src/partials/footer.html')
+const versionPath = resolve(__dirname, 'site/public/js/site_version.json')
+
+function loadSiteVersion() {
+  try {
+    const data = JSON.parse(readFileSync(versionPath, 'utf-8'))
+    const v = data?.version ? String(data.version).trim() : ''
+    return v || '1.0.0'
+  } catch {
+    return '1.0.0'
+  }
+}
+
+/** Fill [data-site-version] / [data-site-version-plain] from site_version.json. */
+function injectSiteVersion(html, version) {
+  return html
+    .replace(
+      /(<[^>]*\bdata-site-version-plain\b[^>]*>)([^<]*)(<\/[^>]*>)/g,
+      `$1${version}$3`
+    )
+    .replace(
+      /(<[^>]*\bdata-site-version\b(?!-plain)[^>]*>)([^<]*)(<\/[^>]*>)/g,
+      `$1v${version}$3`
+    )
+}
 
 export default defineConfig({
   root: 'site',
@@ -43,10 +67,14 @@ export default defineConfig({
         const sharedHead = readFileSync(headPath, 'utf-8')
         const header = readFileSync(headerPath, 'utf-8')
         const footer = readFileSync(footerPath, 'utf-8')
-        return html
-          .replace('<!-- @shared-head -->', sharedHead)
-          .replace('<!-- @catnoir-header -->', header)
-          .replace('<!-- @catnoir-footer -->', footer)
+        const version = loadSiteVersion()
+        return injectSiteVersion(
+          html
+            .replace('<!-- @shared-head -->', sharedHead)
+            .replace('<!-- @catnoir-header -->', header)
+            .replace('<!-- @catnoir-footer -->', footer),
+          version
+        )
       }
     }
   ]

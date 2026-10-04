@@ -22,7 +22,11 @@ FIELDS = [
     ("m_bh",      "m_new_mu", "m_new_sigma_plus",  "m_new_sigma_minus","type_mnew"),
 ]
 
-ENTRY_HEADER_KEYS = ("name", "simbad", "Confirmed", "Type")
+ENTRY_HEADER_KEYS = ("name", "simbad", "Confirmed", "Type", "ra", "dec")
+
+# Sky coordinates in CSV (degrees, J2000)
+RA_COL = "ra (J2000)"
+DEC_COL = "dec (J2000)"
 
 # Reference URLs in CSV (citation text / descrip stays in BH_Catalog.json only)
 REF_LINK_COLUMNS = ("ref_1", "ref_2", "ref_3")
@@ -214,7 +218,7 @@ def build_field(mu, sigma_up, sigma_down, dist_type=None):
     }
 
 
-def row_to_entry(row):
+def row_to_entry(row, descrip_by_link=None):
     """Convert a single CSV row into a catalog JSON entry."""
     type_val = row["Type"]
     if pd.isna(type_val) or type_val == 0 or str(type_val).strip() == "0":
@@ -227,6 +231,8 @@ def row_to_entry(row):
         "simbad": None,
         "Confirmed": True,
         "Type": bh_type,
+        "ra": safe_float(row[RA_COL]) if RA_COL in row.index else None,
+        "dec": safe_float(row[DEC_COL]) if DEC_COL in row.index else None,
         "hasReferences": False,
     }
 
@@ -247,8 +253,9 @@ def generate():
     """
     Fully regenerate BH_Catalog.json from the CSV.
 
-    Parameters, system Type, and reference links come from BH_parameters_FullSamp.csv.
-    SIMBAD URLs and reference descriptions (descrip) are preserved from BH_Catalog.json.
+    Parameters, system Type, RA/Dec (J2000), and reference links come from
+    BH_parameters_FullSamp.csv. SIMBAD URLs and reference descriptions (descrip)
+    are preserved from BH_Catalog.json.
     """
     old_catalog = load_existing_catalog()
     simbad_by_name, refs_by_name, descrip_by_name = load_preserved_manual_fields()
@@ -258,8 +265,8 @@ def generate():
     refs_from_csv = 0
     refs_fallback = 0
     for _, row in df.iterrows():
-        entry = row_to_entry(row)
-        name = entry["name"]
+        name = row["name"]
+        entry = row_to_entry(row, descrip_by_name.get(name, {}))
         if not entry.get("simbad") and name in simbad_by_name:
             entry["simbad"] = simbad_by_name[name]
         if entry.get("hasReferences"):

@@ -14,6 +14,7 @@
         <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
         <script src="/js/plot/plotly_config.js"></script>
         <script src="/js/plot/plotly_plot.js"></script>
+        <script src="/js/plot/plotly_sky.js"></script>
     </head> 
     <body class="catnoir-page d-flex flex-column min-vh-100">
       <!-- @catnoir-header -->
@@ -212,6 +213,57 @@
       <div id="plots" class="page-section">
         <h5>Data visualization</h5>
       </div>
+      <div class="plot-section plot-section--sky" aria-labelledby="sky-map-heading">
+        <h6 id="sky-map-heading" class="plot-subsection-title">Sky map</h6>
+        <div class="plot-container">
+          <div class="plotly-chart-wrap plotly-chart-wrap--sky">
+            <div id="plotly-sky-chart"></div>
+          </div>
+      
+          <div class="plot-controls-dock" aria-label="Sky map options">
+            <div class="plot-controls-dock__inner">
+              <div class="plot-tool-group">
+                <span class="plot-tool-label">Status</span>
+                <div class="plot-segmented plot-segmented--pair" role="group" id="sky-confirmed-btns">
+                  <button type="button" class="plot-segmented__btn active" data-confirmed="all">All</button>
+                  <button type="button" class="plot-segmented__btn" data-confirmed="yes">Confirmed</button>
+                </div>
+              </div>
+      
+              <div class="plot-tool-group">
+                <span class="plot-tool-label">System type</span>
+                <div class="plot-chip-group" id="sky-type-filters">
+                  <label class="plot-chip">
+                    <input class="plot-chip__input" type="checkbox" value="LMXB" checked>
+                    <span class="plot-chip__text">LMXB</span>
+                  </label>
+                  <label class="plot-chip">
+                    <input class="plot-chip__input" type="checkbox" value="HMXB" checked>
+                    <span class="plot-chip__text">HMXB</span>
+                  </label>
+                  <label class="plot-chip" title="Non-interacting">
+                    <input class="plot-chip__input" type="checkbox" value="Non-interacting" checked>
+                    <span class="plot-chip__text">Non-int.</span>
+                  </label>
+                  <label class="plot-chip">
+                    <input class="plot-chip__input" type="checkbox" value="Isolated" checked>
+                    <span class="plot-chip__text">Isolated</span>
+                  </label>
+                </div>
+              </div>
+      
+              <div class="plot-tool-group">
+                <span class="plot-tool-label">Labels</span>
+                <div class="plot-segmented plot-segmented--pair" role="group" id="sky-label-btns">
+                  <button type="button" class="plot-segmented__btn active" data-labels="off">Off</button>
+                  <button type="button" class="plot-segmented__btn" data-labels="on">On</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="plot-section">
         <div class="plot-container">
           <div class="plotly-chart-wrap">
@@ -345,18 +397,16 @@
 
 
     <script>
-      window.addEventListener('resize', function() {
-        var el = document.getElementById('plotly-chart');
-        if (el && typeof Plotly !== 'undefined' && el.classList.contains('js-plotly-plot')) {
-          Plotly.Plots.resize(el);
-        }
-      });
-      window.addEventListener('load', function() {
-        var el = document.getElementById('plotly-chart');
-        if (el && typeof Plotly !== 'undefined' && el.classList.contains('js-plotly-plot')) {
-          Plotly.Plots.resize(el);
-        }
-      });
+      function resizePlotlyCharts() {
+        ['plotly-chart', 'plotly-sky-chart'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && typeof Plotly !== 'undefined' && el.classList.contains('js-plotly-plot')) {
+            Plotly.Plots.resize(el);
+          }
+        });
+      }
+      window.addEventListener('resize', resizePlotlyCharts);
+      window.addEventListener('load', resizePlotlyCharts);
     </script>
 
 

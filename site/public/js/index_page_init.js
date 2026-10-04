@@ -193,6 +193,30 @@ function typesetPlotControls() {
   }
 }
 
+function bindSkyMapControls() {
+  document.querySelectorAll('#sky-type-filters input').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      togglePlotlyType(cb.value, cb.checked);
+    });
+  });
+
+  document.querySelectorAll('#sky-confirmed-btns button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      setPlotlyConfirmed(btn.dataset.confirmed === 'yes');
+    });
+  });
+
+  document.querySelectorAll('#sky-label-btns button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#sky-label-btns button').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      setSkyMapLabels(btn.dataset.labels === 'on');
+    });
+  });
+}
+
 function initPlotlyUi() {
   if (typeof buildPlotlyAxisControls !== 'function' || typeof bindPlotlyControls !== 'function') {
     console.error('CatNoir: plot scripts failed to load (missing plotly_plot.js).');
@@ -200,11 +224,13 @@ function initPlotlyUi() {
   }
   buildPlotlyAxisControls();
   bindPlotlyControls();
+  if (typeof bindSkyMapControls === 'function') bindSkyMapControls();
   typesetPlotControls();
   if (typeof buildPlotlyPlot !== 'function') return;
   requestAnimationFrame(function() {
     try {
       buildPlotlyPlot();
+      if (typeof buildSkyMapPlot === 'function') buildSkyMapPlot();
     } catch (err) {
       console.error('CatNoir: plot failed to initialize.', err);
     }

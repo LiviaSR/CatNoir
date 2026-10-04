@@ -765,10 +765,18 @@ function setPlotlyScale(scaleKey, value) {
 
 function togglePlotlyType(type, checked) {
   plotlyState.types[type] = checked;
-  updatePlotlyPlot();
+  if (typeof refreshLinkedPlots === 'function') {
+    refreshLinkedPlots();
+  } else {
+    updatePlotlyPlot();
+  }
 }
 
 function setPlotlyConfirmed(confirmedOnly) {
   plotlyState.confirmedOnly = confirmedOnly;
-  updatePlotlyPlot();
+  if (typeof refreshLinkedPlots === 'function') {
+    refreshLinkedPlots();
+  } else {
+    updatePlotlyPlot();
+  }
 }

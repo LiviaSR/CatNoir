@@ -42,7 +42,12 @@ function toggleTheme() {
         setTheme('theme-dark');
     }
     syncThemeSwitch();
-    if (typeof updatePlotlyPlot === 'function') updatePlotlyPlot();
+    if (typeof refreshLinkedPlots === 'function') {
+        refreshLinkedPlots();
+    } else {
+        if (typeof updatePlotlyPlot === 'function') updatePlotlyPlot();
+        if (typeof updateSkyMapPlot === 'function') updateSkyMapPlot();
+    }
 }
 
 (function () {
