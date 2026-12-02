@@ -1739,6 +1739,16 @@ figcaption{
     margin-bottom: 0;
 }
 
+.catalog-updates-link {
+    color: var(--highlight-color);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.catalog-updates-link:hover {
+    text-decoration-thickness: 2px;
+}
+
 .catalog-updates-empty {
     margin: 0;
     color: var(--text-muted);

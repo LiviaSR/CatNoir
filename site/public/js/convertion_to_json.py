@@ -249,7 +249,30 @@ def row_to_entry(row, descrip_by_link=None):
     return entry
 
 
-def generate():
+def _parse_flag_value(flag: str, argv: list[str]) -> str | None:
+    """Read values after a flag until the next --option."""
+    if flag not in argv:
+        return None
+    idx = argv.index(flag)
+    parts: list[str] = []
+    for arg in argv[idx + 1 :]:
+        if arg.startswith("--"):
+            break
+        parts.append(arg)
+    return " ".join(parts).strip() or None
+
+
+def parse_source_arg(argv: list[str] | None = None) -> str | None:
+    """Optional --source Name of survey/paper for bulk changelog summaries."""
+    return _parse_flag_value("--source", list(sys.argv[1:] if argv is None else argv))
+
+
+def parse_source_url_arg(argv: list[str] | None = None) -> str | None:
+    """Optional --source-url https://... hyperlink for the source name."""
+    return _parse_flag_value("--source-url", list(sys.argv[1:] if argv is None else argv))
+
+
+def generate(*, source: str | None = None, source_url: str | None = None):
     """
     Fully regenerate BH_Catalog.json from the CSV.
 
@@ -276,7 +299,9 @@ def generate():
             refs_fallback += 1
         catalog.append(order_entry(entry))
 
-    changelog_added = record_catalog_changes(old_catalog, catalog)
+    changelog_added = record_catalog_changes(
+        old_catalog, catalog, source=source, source_url=source_url
+    )
 
     with open(JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(catalog, f, indent=4, ensure_ascii=False)
@@ -290,7 +315,7 @@ def generate():
         print(f"  Site version is now {load_version()}.")
 
 
-def patch():
+def patch(*, source: str | None = None, source_url: str | None = None):
     """
     Patch mode: add/update only the 'type' key inside each parameter block of
     the existing JSON, without touching references, comments, Type, simbad URLs,
@@ -323,7 +348,9 @@ def patch():
                 entry[field_name]["type"] = dist_type
         patched += 1
 
-    changelog_added = record_catalog_changes(old_catalog, catalog)
+    changelog_added = record_catalog_changes(
+        old_catalog, catalog, source=source, source_url=source_url
+    )
 
     with open(JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(catalog, f, indent=4, ensure_ascii=False)
@@ -340,13 +367,21 @@ def patch():
 
 
 if __name__ == "__main__":
+    source = parse_source_arg()
+    source_url = parse_source_url_arg()
     if "--bump-patch" in sys.argv:
         idx = sys.argv.index("--bump-patch")
-        msg = " ".join(sys.argv[idx + 1 :]).strip() or None
+        # Stop at the next flag so the patch note stays separate.
+        parts: list[str] = []
+        for arg in sys.argv[idx + 1 :]:
+            if arg.startswith("--"):
+                break
+            parts.append(arg)
+        msg = " ".join(parts).strip() or None
         bump_patch_cli(msg)
     elif "--changelog" in sys.argv:
-        sync_changelog_from_disk()
+        sync_changelog_from_disk(source=source, source_url=source_url)
     elif "--patch" in sys.argv:
-        patch()
+        patch(source=source, source_url=source_url)
     else:
-        generate()
+        generate(source=source, source_url=source_url)

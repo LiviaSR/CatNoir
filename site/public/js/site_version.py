@@ -94,6 +94,6 @@ def bump_patch_cli(message: str | None = None) -> str:
     new_v = bump_version("patch")
     day = format_date()
     note = message.strip() if message else f"Website release version {new_v}"
-    append_updates([note], day=day)
+    append_updates([note], day=day, version=new_v)
     print(f"Version {new_v} (patch). Logged: {note}")
     return new_v

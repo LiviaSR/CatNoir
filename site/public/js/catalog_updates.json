@@ -1,6 +1,7 @@
 [
     {
         "date": "02/12/2026",
-        "message": "Add sky map plot to the webpage"
+        "message": "Add sky map plot to the webpage",
+        "version": "1.0.1"
     }
 ]

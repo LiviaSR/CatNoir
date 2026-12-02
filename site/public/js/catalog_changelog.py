@@ -36,6 +36,9 @@ FIELD_UPDATE_LABELS = {
     "m_bh": "Mass",
 }
 
+# Collapse many add/remove lines into one summary (keeps Updates readable).
+BULK_THRESHOLD = 5
+
 
 def format_date(d: date | None = None) -> str:
     """Date string for the updates page (day only, DD/MM/YYYY)."""
@@ -55,9 +58,17 @@ def load_updates() -> list[dict[str, str]]:
     out = []
     for item in data:
         if isinstance(item, dict) and item.get("date") and item.get("message"):
-            out.append(
-                {"date": str(item["date"]).strip(), "message": str(item["message"]).strip()}
-            )
+            entry = {
+                "date": str(item["date"]).strip(),
+                "message": str(item["message"]).strip(),
+            }
+            if item.get("version"):
+                entry["version"] = str(item["version"]).strip()
+            if item.get("link_text"):
+                entry["link_text"] = str(item["link_text"]).strip()
+            if item.get("url"):
+                entry["url"] = str(item["url"]).strip()
+            out.append(entry)
     return out
 
 
@@ -174,62 +185,120 @@ def diff_catalogs(
     return messages
 
 
+def summarize_bulk_messages(
+    messages: list[str],
+    *,
+    source: str | None = None,
+    threshold: int = BULK_THRESHOLD,
+) -> list[str]:
+    """
+    If many systems are added/removed at once, replace per-system lines with
+    one summary (optionally naming the source survey/paper).
+    Field-level updates stay as individual lines.
+    """
+    adds = [m for m in messages if m.startswith("Add system ")]
+    removes = [m for m in messages if m.startswith("Remove system ")]
+    other = [
+        m
+        for m in messages
+        if not m.startswith("Add system ") and not m.startswith("Remove system ")
+    ]
+    source = (source or "").strip() or None
+    out: list[str] = []
+
+    if len(adds) >= threshold:
+        line = f"Add {len(adds)} systems"
+        if source:
+            line += f" from {source}"
+        out.append(line)
+    else:
+        out.extend(adds)
+
+    if len(removes) >= threshold:
+        line = f"Remove {len(removes)} systems"
+        if source:
+            line += f" ({source})"
+        out.append(line)
+    else:
+        out.extend(removes)
+
+    out.extend(other)
+    return out
+
+
 def append_updates(
     messages: list[str],
     day: str | None = None,
     *,
     bump_minor: bool = False,
+    version: str | None = None,
+    link_text: str | None = None,
+    url: str | None = None,
 ) -> int:
     if not messages:
         return 0
     day = day or format_date()
     entries = load_updates()
     existing = {(e["date"], e["message"]) for e in entries}
-    added = 0
-    for msg in messages:
-        key = (day, msg)
-        if key in existing:
-            continue
-        entries.insert(0, {"date": day, "message": msg})
-        existing.add(key)
-        added += 1
-    if added:
-        save_updates(entries)
-        if bump_minor:
-            _bump_catalogue_minor_version(day)
-    return added
+    new_msgs = [msg for msg in messages if (day, msg) not in existing]
+    if not new_msgs:
+        return 0
 
+    from site_version import bump_version, load_version
 
-def _bump_catalogue_minor_version(day: str | None = None) -> str:
-    """Bump MINOR (catalogue data) and add a release line to the updates log."""
-    from site_version import bump_version
+    if bump_minor:
+        version = bump_version("minor")
+    elif not version:
+        version = load_version()
 
-    day = day or format_date()
-    new_v = bump_version("minor")
-    release_msg = f"Catalogue release version {new_v}"
-    entries = load_updates()
-    if not any(e.get("message") == release_msg for e in entries):
-        entries.insert(0, {"date": day, "message": release_msg})
-        save_updates(entries)
-    return new_v
+    link_text = (link_text or "").strip() or None
+    url = (url or "").strip() or None
+
+    for msg in new_msgs:
+        entry: dict[str, str] = {"date": day, "message": msg, "version": version}
+        # Attach hyperlink only on lines that include the linked label (e.g. source name).
+        if link_text and url and link_text in msg:
+            entry["link_text"] = link_text
+            entry["url"] = url
+        entries.insert(0, entry)
+        existing.add((day, msg))
+    save_updates(entries)
+    return len(new_msgs)
 
 
 def record_catalog_changes(
-    old_catalog: list[dict[str, Any]] | None, new_catalog: list[dict[str, Any]]
+    old_catalog: list[dict[str, Any]] | None,
+    new_catalog: list[dict[str, Any]],
+    *,
+    source: str | None = None,
+    source_url: str | None = None,
 ) -> int:
     """
     Compare old vs new catalogue, append update lines, refresh snapshot.
     If old_catalog is None (no prior JSON), only create snapshot — no auto entries.
     On data changes, bumps site MINOR version (e.g. 1.0.0 → 1.1.0).
+    Large add/remove batches are collapsed into one summary line.
     """
     save_snapshot(new_catalog)
     if old_catalog is None:
         return 0
-    messages = diff_catalogs(old_catalog, new_catalog)
-    return append_updates(messages, bump_minor=True)
+    source = (source or "").strip() or None
+    source_url = (source_url or "").strip() or None
+    messages = summarize_bulk_messages(
+        diff_catalogs(old_catalog, new_catalog),
+        source=source,
+    )
+    return append_updates(
+        messages,
+        bump_minor=True,
+        link_text=source if source_url else None,
+        url=source_url if source else None,
+    )
 
 
-def sync_changelog_from_disk() -> int:
+def sync_changelog_from_disk(
+    *, source: str | None = None, source_url: str | None = None
+) -> int:
     """Compare BH_Catalog.json to the last snapshot (for manual JSON edits)."""
     if not JSON_FILE.exists():
         print(f"No {JSON_FILE.name} found.")
@@ -244,7 +313,9 @@ def sync_changelog_from_disk() -> int:
         save_snapshot(new_catalog)
         print(f"Created baseline {SNAPSHOT_FILE.name} (no changelog entries).")
         return 0
-    n = record_catalog_changes(old_catalog, new_catalog)
+    n = record_catalog_changes(
+        old_catalog, new_catalog, source=source, source_url=source_url
+    )
     if n:
         from site_version import load_version
 

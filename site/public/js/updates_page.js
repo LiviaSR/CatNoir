@@ -1,6 +1,29 @@
 /**
  * Render catalogue changelog on html/updates.html from catalog_updates.json.
  */
+
+function appendTextWithOptionalLink(parent, message, linkText, url) {
+  if (linkText && url && message.indexOf(linkText) !== -1) {
+    var idx = message.indexOf(linkText);
+    if (idx > 0) {
+      parent.appendChild(document.createTextNode(message.slice(0, idx)));
+    }
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'catalog-updates-link';
+    a.textContent = linkText;
+    parent.appendChild(a);
+    var rest = message.slice(idx + linkText.length);
+    if (rest) {
+      parent.appendChild(document.createTextNode(rest));
+    }
+    return;
+  }
+  parent.appendChild(document.createTextNode(message));
+}
+
 function renderCatalogUpdates() {
   var container = document.getElementById('catalog-updates-list');
   if (!container) return;
@@ -25,7 +48,12 @@ function renderCatalogUpdates() {
         if (!item || !item.date || !item.message) return;
         var li = document.createElement('li');
         li.className = 'catalog-updates-item';
-        li.textContent = item.date + ' - ' + item.message;
+        li.appendChild(document.createTextNode(item.date));
+        if (item.version) {
+          li.appendChild(document.createTextNode(' — v' + item.version));
+        }
+        li.appendChild(document.createTextNode(' — '));
+        appendTextWithOptionalLink(li, item.message, item.link_text, item.url);
         list.appendChild(li);
       });
       container.appendChild(list);
