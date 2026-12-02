@@ -668,7 +668,38 @@ function syncPlotlyScaleButtonUI() {
   });
 }
 
+/** True when MathJax can typeset (Plotly $...$ axis titles need this). */
+function isPlotMathJaxReady() {
+  var mj = window.MathJax;
+  return !!(mj && (mj.typesetPromise || mj.typeset));
+}
+
+/** After the first wait (ready or timed out), never defer again — avoids a loop if CDN fails. */
+var plotMathJaxWaitDone = false;
+
+/**
+ * Defer plot draw until MathJax is ready so axis titles are not left as raw $...$.
+ * Returns true if the call was deferred.
+ */
+function deferPlotForMathJax(retryFn) {
+  if (plotMathJaxWaitDone || isPlotMathJaxReady()) {
+    plotMathJaxWaitDone = true;
+    return false;
+  }
+  if (typeof whenMathJaxReady !== 'function') {
+    plotMathJaxWaitDone = true;
+    return false;
+  }
+  whenMathJaxReady(function() {
+    plotMathJaxWaitDone = true;
+    retryFn();
+  });
+  return true;
+}
+
 function buildPlotlyPlot() {
+  if (deferPlotForMathJax(buildPlotlyPlot)) return;
+
   var el = document.getElementById('plotly-chart');
   if (!el) return;
   if (typeof Plotly === 'undefined') {
@@ -707,6 +738,8 @@ function buildPlotlyPlot() {
 }
 
 function updatePlotlyPlot() {
+  if (deferPlotForMathJax(updatePlotlyPlot)) return;
+
   var el = document.getElementById('plotly-chart');
   if (!el) return;
   if (typeof Plotly === 'undefined') {

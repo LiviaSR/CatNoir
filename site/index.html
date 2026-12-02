@@ -327,21 +327,49 @@
       </div>
 
       <div id="citation" class="page-section">
-        <h5>Export citation</h5>
+        <h5 id="citation-heading">Export citation</h5>
       </div>
-      <div class="container" style="margin-left: 3.5%; padding: 0%;"> 
-        <div class="row d-flex"> 
-          <div class="col-md-6"> 
-            <div class="p-3 px-4"> 
-            <div class="d-flex justify-content-between align-items-center mb-3"> 
-              <span id="ExportCite" class="about me-2" style="margin-right: 1cm; margin-top: 10px;">Rocha et al. (2025) in prep.</span> 
-              <button onclick="copyToClipboard('Rocha et al. (2025) in prep.','#copy_button_1')" id="copy_button_1" class="btn btn-sm btn-success copy-button">
-                <i class="fa fa-copy"></i>
-              </button> 
-            </div> 
-            </div> 
-          </div> 
-        </div> 
+      <div
+        id="citation-export"
+        class="text-section citation-export"
+        aria-labelledby="citation-heading"
+      >
+        <p class="citation-export__lead">
+          If you use CatNoir, please cite our published <a href="https://doi.org/10.3847/1538-4365/aea6ab" target="_blank" rel="noopener noreferrer">paper</a> (Rocha et al., 2026).
+        </p>
+        <div class="citation-export__panel">
+          <div class="citation-export__formats" role="group" aria-label="Citation format">
+            <button type="button" class="citation-export__format-btn" data-citation-format="plain" aria-pressed="false">Plain text</button>
+            <button type="button" class="citation-export__format-btn active" data-citation-format="bibtex" aria-pressed="true">BibTeX</button>
+            <button type="button" class="citation-export__format-btn" data-citation-format="aastex" aria-pressed="false">AASTeX</button>
+            <button type="button" class="citation-export__format-btn" data-citation-format="ris" aria-pressed="false">RIS</button>
+          </div>
+          <label class="visually-hidden" for="citation-export-preview">Citation preview</label>
+          <textarea
+            id="citation-export-preview"
+            class="citation-export__preview"
+            readonly
+            rows="12"
+            spellcheck="false"
+          ></textarea>
+          <div class="citation-export__actions">
+            <button
+              type="button"
+              id="citation-export-copy"
+              class="btn citation-export__btn copy-button"
+            >
+              <i class="fa fa-copy" aria-hidden="true"></i>
+              Copy
+            </button>
+            <button
+              type="button"
+              id="citation-export-download"
+              class="btn citation-export__btn"
+            >
+              Download
+            </button>
+          </div>
+        </div>
       </div>
 
 </main>
@@ -354,47 +382,8 @@
     </body>
 
     <script src="/js/catalog_download.js"></script>
+    <script src="/js/citation_export.js"></script>
     <script src="/js/index_page_init.js"></script>
-
-    <script>
-      function copyToClipboard(text, buttonId) {
-        const btn = document.querySelector(buttonId);
-
-        function showFeedback() {
-          btn.classList.add('copy-button--active');
-          const toast = document.createElement('div');
-          toast.className = 'copy-toast';
-          toast.textContent = 'Copied to clipboard';
-          btn.appendChild(toast);
-          setTimeout(function() {
-            btn.classList.remove('copy-button--active');
-            toast.remove();
-          }, 1600);
-        }
-
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(showFeedback).catch(function() {
-            fallbackCopy(text);
-            showFeedback();
-          });
-        } else {
-          fallbackCopy(text);
-          showFeedback();
-        }
-      }
-
-      function fallbackCopy(text) {
-        const input = document.createElement('input');
-        input.value = text;
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-      }
-    </script>
-
 
     <script>
       function resizePlotlyCharts() {

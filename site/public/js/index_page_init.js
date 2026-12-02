@@ -180,16 +180,30 @@ function buildPlotlyAxisControls() {
 }
 
 function typesetPlotControls() {
-  var root = document.querySelector('.plot-controls-dock');
-  if (!root || !window.MathJax) return;
-  if (MathJax.typesetPromise) {
-    MathJax.typesetPromise([root]).catch(function() {});
-    return;
+  // Both sky + catalogue docks; querySelector alone only hit the sky panel
+  // and skipped the axis pills that carry \(...\) labels.
+  function run() {
+    var roots = Array.prototype.slice.call(
+      document.querySelectorAll('.plot-controls-dock')
+    );
+    if (typeof typesetMathJax === 'function') {
+      typesetMathJax(roots);
+      return;
+    }
+    if (!window.MathJax || !roots.length) return;
+    if (MathJax.typesetPromise) {
+      MathJax.typesetPromise(roots).catch(function() {});
+    } else if (MathJax.typeset) {
+      try {
+        MathJax.typeset(roots);
+      } catch (e) { /* MathJax may still be loading */ }
+    }
   }
-  if (MathJax.typeset) {
-    try {
-      MathJax.typeset([root]);
-    } catch (e) { /* MathJax may still be loading */ }
+
+  if (typeof whenMathJaxReady === 'function') {
+    whenMathJaxReady(run);
+  } else {
+    run();
   }
 }
 
@@ -227,6 +241,7 @@ function initPlotlyUi() {
   if (typeof bindSkyMapControls === 'function') bindSkyMapControls();
   typesetPlotControls();
   if (typeof buildPlotlyPlot !== 'function') return;
+  // buildPlotlyPlot defers until MathJax is ready ($...$ axis titles).
   requestAnimationFrame(function() {
     try {
       buildPlotlyPlot();
@@ -279,7 +294,12 @@ function initCatalogPage() {
         el.addEventListener('shown.bs.tooltip', function() {
           var tooltipId = el.getAttribute('aria-describedby');
           var tooltipEl = tooltipId ? document.getElementById(tooltipId) : null;
-          if (tooltipEl && window.MathJax && MathJax.typeset) {
+          if (!tooltipEl) return;
+          if (typeof typesetMathJax === 'function') {
+            typesetMathJax(tooltipEl);
+          } else if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([tooltipEl]).catch(function() {});
+          } else if (window.MathJax && MathJax.typeset) {
             MathJax.typeset([tooltipEl]);
           }
         });
@@ -288,6 +308,7 @@ function initCatalogPage() {
 
     initPlotlyUi();
     initCatalogDownload();
+    initCitationExport();
   });
 }
 

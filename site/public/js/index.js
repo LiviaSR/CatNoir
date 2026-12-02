@@ -142,22 +142,65 @@ function appendCatalogNameSpan(span, data) {
   }
 }
 
-function typesetBhCatalogMathJax() {
+/**
+ * Run fn once MathJax is usable (script loaded + startup finished).
+ * Retries briefly while the async CDN script is still loading; on timeout
+ * still invokes fn so plots/UI are not blocked if MathJax never arrives.
+ */
+function whenMathJaxReady(fn) {
+  if (typeof fn !== 'function') return;
   var attempts = 0;
-  function attempt() {
-    var root = document.getElementById('BH-catalogue');
-    if (!root) return;
-    if (!window.MathJax || (!MathJax.typesetPromise && !MathJax.typeset)) {
-      if (++attempts < 60) setTimeout(attempt, 80);
-      return;
-    }
-    if (MathJax.typesetPromise) {
-      MathJax.typesetPromise([root]).catch(function() {});
-    } else {
-      MathJax.typeset([root]);
+  var maxAttempts = 75; // ~6s at 80ms
+
+  function run() {
+    try {
+      fn();
+    } catch (err) {
+      console.error('CatNoir: MathJax-ready callback failed.', err);
     }
   }
+
+  function attempt() {
+    var mj = window.MathJax;
+    if (mj && mj.startup && mj.startup.promise) {
+      mj.startup.promise.then(run).catch(run);
+      return;
+    }
+    if (mj && (mj.typesetPromise || mj.typeset)) {
+      run();
+      return;
+    }
+    if (++attempts < maxAttempts) {
+      setTimeout(attempt, 80);
+      return;
+    }
+    run();
+  }
+
   attempt();
+}
+
+/** Typeset one or more DOM roots with MathJax (no-op if unavailable). */
+function typesetMathJax(elements) {
+  var mj = window.MathJax;
+  if (!mj) return;
+  var roots = (Array.isArray(elements) ? elements : [elements]).filter(Boolean);
+  if (!roots.length) return;
+  if (mj.typesetPromise) {
+    mj.typesetPromise(roots).catch(function() {});
+    return;
+  }
+  if (mj.typeset) {
+    try {
+      mj.typeset(roots);
+    } catch (e) { /* still starting up */ }
+  }
+}
+
+function typesetBhCatalogMathJax() {
+  whenMathJaxReady(function() {
+    typesetMathJax(document.getElementById('BH-catalogue'));
+  });
 }
 
 //function mergeRows(systemName) {

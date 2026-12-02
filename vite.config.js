@@ -17,9 +17,23 @@ function loadSiteVersion() {
   }
 }
 
-/** Fill [data-site-version] / [data-site-version-plain] from site_version.json. */
-function injectSiteVersion(html, version) {
+const COPYRIGHT_START_YEAR = 2025
+
+function formatCopyrightYears(now = new Date()) {
+  const end = now.getFullYear()
+  return end > COPYRIGHT_START_YEAR
+    ? `${COPYRIGHT_START_YEAR}\u2013${end}`
+    : String(COPYRIGHT_START_YEAR)
+}
+
+/** Fill version + copyright year placeholders in HTML. */
+function injectSiteMeta(html, version) {
+  const years = formatCopyrightYears()
   return html
+    .replace(
+      /(<[^>]*\bdata-site-years\b[^>]*>)([^<]*)(<\/[^>]*>)/g,
+      `$1${years}$3`
+    )
     .replace(
       /(<[^>]*\bdata-site-version-plain\b[^>]*>)([^<]*)(<\/[^>]*>)/g,
       `$1${version}$3`
@@ -62,19 +76,17 @@ export default defineConfig({
   },
   plugins: [
     {
-      name: 'catnoir:shared-head',
+      name: 'catnoir:html-partials',
       transformIndexHtml(html) {
         const sharedHead = readFileSync(headPath, 'utf-8')
         const header = readFileSync(headerPath, 'utf-8')
         const footer = readFileSync(footerPath, 'utf-8')
         const version = loadSiteVersion()
-        return injectSiteVersion(
-          html
-            .replace('<!-- @shared-head -->', sharedHead)
-            .replace('<!-- @catnoir-header -->', header)
-            .replace('<!-- @catnoir-footer -->', footer),
-          version
-        )
+        const assembled = html
+          .replace('<!-- @shared-head -->', sharedHead)
+          .replace('<!-- @catnoir-header -->', header)
+          .replace('<!-- @catnoir-footer -->', footer)
+        return injectSiteMeta(assembled, version)
       }
     }
   ]
