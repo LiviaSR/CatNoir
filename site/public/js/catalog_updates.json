@@ -1,6 +1,11 @@
 [
     {
         "date": "02/12/2026",
+        "message": "Remove system 2MASS J0521+435 cp.",
+        "version": "1.2.0"
+    },
+    {
+        "date": "02/12/2026",
         "message": "Values updated for systems GAIA BH1, GAIA BH2, GAIA BH3",
         "version": "1.1.0"
     },
