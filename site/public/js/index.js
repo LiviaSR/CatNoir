@@ -1,5 +1,8 @@
 var BlackHoleData = [];
 
+/** Citation numbers that already own a Ref_<n> element, keeping those ids unique. */
+var emittedRefAnchors = new Set();
+
 function initCatalog(callback) {
   fetch('/js/BH_Catalog.json')
     .then(function(res) {
@@ -223,13 +226,21 @@ function typesetBhCatalogMathJax() {
 
 function enumarateReferences(BlackHoleData) {
   // Enumaretes all references following the order they appear (rows, than columns)//
-  let index = 1;
+  // Numbers are keyed by link, so one paper cited by many systems keeps a single number.
+  const numberByLink = new Map();
+  emittedRefAnchors.clear();
+
+  function numberAll(references) {
+    for ( let reference of references ) {
+      let link = String(reference.link);
+      if ( ! numberByLink.has(link) ) { numberByLink.set(link, numberByLink.size + 1); }
+      reference['ref-number'] = numberByLink.get(link);
+    }
+  }
 
   for ( let data of BlackHoleData ) {
     if ( data.hasReferences ) {
-      for ( let reference of data.references ) {
-        reference['ref-number'] = index++;
-      }
+      numberAll(data.references);
     }
     let keys = Object.keys(data)
     keys.sort()
@@ -238,9 +249,7 @@ function enumarateReferences(BlackHoleData) {
       if ( typeof data[key] === 'object' && data[key] !== null )
       if ( data[key].hasOwnProperty("hasReferences") ) {
         if ( data[key].hasReferences ) {
-          for ( let reference of data[key].references ) {
-            reference['ref-number'] = index++;
-          }
+          numberAll(data[key].references);
         }
       }
     }
@@ -254,7 +263,11 @@ function addReferences(references, td) {
     let a = document.createElement('a');
 
     sup.className = 'reference';
-    sup.id = 'Ref_' + reference['ref-number'];
+    // A number can now be cited from many rows; only the first carries the id so it stays unique.
+    if ( ! emittedRefAnchors.has(reference['ref-number']) ) {
+      emittedRefAnchors.add(reference['ref-number']);
+      sup.id = 'Ref_' + reference['ref-number'];
+    }
 
     a.innerHTML = '[' + reference['ref-number'] + ']';
     a.setAttribute('target', 'papers');
@@ -584,21 +597,34 @@ function buildSecondTable() {
 function referencesList() {
   const div = document.getElementById('references-list');
 
+  // One entry per paper, listed in citation-number order.
+  const seen = new Set();
+  const unique = [];
+
   for ( let data of BlackHoleData ) {
     if ( data.hasReferences ) { 
       for ( let reference of data.references ) {
         if ( reference.hasOwnProperty('descrip') ) { 
-          let p = document.createElement('p');
-          let a = document.createElement('a');
-
-          a.innerHTML = reference['ref-number'] + '. ' +  reference.descrip ;
-          a.setAttribute('target', 'papers');
-          a.setAttribute('href', reference.link);
-
-          p.appendChild(a);
-          div.appendChild(p);
+          let link = String(reference.link);
+          if ( seen.has(link) ) { continue; }
+          seen.add(link);
+          unique.push(reference);
         }
       }
     } 
+  }
+
+  unique.sort(function(a, b) { return a['ref-number'] - b['ref-number']; });
+
+  for ( let reference of unique ) {
+    let p = document.createElement('p');
+    let a = document.createElement('a');
+
+    a.innerHTML = reference['ref-number'] + '. ' +  reference.descrip ;
+    a.setAttribute('target', 'papers');
+    a.setAttribute('href', reference.link);
+
+    p.appendChild(a);
+    div.appendChild(p);
   }
 }

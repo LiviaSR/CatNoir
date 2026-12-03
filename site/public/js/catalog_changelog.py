@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -38,6 +39,9 @@ FIELD_UPDATE_LABELS = {
 
 # Collapse many add/remove lines into one summary (keeps Updates readable).
 BULK_THRESHOLD = 5
+
+# "P_b updated for system Cyg X-1" → system name
+_UPDATE_SYSTEM_RE = re.compile(r"^.+ updated for system (.+)$")
 
 
 def format_date(d: date | None = None) -> str:
@@ -185,6 +189,15 @@ def diff_catalogs(
     return messages
 
 
+def _format_values_updated_line(system_names: list[str]) -> str:
+    names = sorted({n.strip() for n in system_names if n and n.strip()})
+    if not names:
+        return "Values updated"
+    if len(names) == 1:
+        return f"Values updated for system {names[0]}"
+    return f"Values updated for systems {', '.join(names)}"
+
+
 def summarize_bulk_messages(
     messages: list[str],
     *,
@@ -192,17 +205,23 @@ def summarize_bulk_messages(
     threshold: int = BULK_THRESHOLD,
 ) -> list[str]:
     """
-    If many systems are added/removed at once, replace per-system lines with
-    one summary (optionally naming the source survey/paper).
-    Field-level updates stay as individual lines.
+    Keep Updates readable:
+    - many adds/removes → one summary (optional source name)
+    - field/type/SIMBAD updates → one "Values updated for systems …" line
     """
     adds = [m for m in messages if m.startswith("Add system ")]
     removes = [m for m in messages if m.startswith("Remove system ")]
-    other = [
-        m
-        for m in messages
-        if not m.startswith("Add system ") and not m.startswith("Remove system ")
-    ]
+    updated_systems: list[str] = []
+    other: list[str] = []
+    for m in messages:
+        if m.startswith("Add system ") or m.startswith("Remove system "):
+            continue
+        match = _UPDATE_SYSTEM_RE.match(m)
+        if match:
+            updated_systems.append(match.group(1))
+        else:
+            other.append(m)
+
     source = (source or "").strip() or None
     out: list[str] = []
 
@@ -221,6 +240,9 @@ def summarize_bulk_messages(
         out.append(line)
     else:
         out.extend(removes)
+
+    if updated_systems:
+        out.append(_format_values_updated_line(updated_systems))
 
     out.extend(other)
     return out

@@ -1,6 +1,18 @@
 [
     {
         "date": "02/12/2026",
+        "message": "Values updated for systems GAIA BH1, GAIA BH2, GAIA BH3",
+        "version": "1.1.0"
+    },
+    {
+        "date": "02/12/2026",
+        "message": "Add 23 systems from Gaia DR4 black hole catalogue",
+        "version": "1.1.0",
+        "link_text": "Gaia DR4 black hole catalogue",
+        "url": "https://www.aanda.org/articles/aa/pdf/forth/aa62927-26.pdf"
+    },
+    {
+        "date": "02/12/2026",
         "message": "Add sky map plot to the webpage",
         "version": "1.0.1"
     }
